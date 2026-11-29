@@ -1,3 +1,5 @@
+# Step from notebook/deep_learning_higgs_project(portfolio).ipynb. It runs inside the notebook, after the earlier steps, not on its own.
+
 # Train/validation/test split (70/15/15)
 X_train_full, X_test, y_train_full, y_test = train_test_split(
     X, y, test_size=0.15, random_state=42, stratify=y
@@ -15,5 +17,3 @@ scaler = StandardScaler()
 X_train_scaled = scaler.fit_transform(X_train)
 X_val_scaled = scaler.transform(X_val)
 X_test_scaled = scaler.transform(X_test)
-
-

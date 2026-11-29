@@ -1,3 +1,5 @@
+# Step from notebook/deep_learning_higgs_project(portfolio).ipynb. It runs inside the notebook, after the earlier steps, not on its own.
+
 def plot_history(history):
     plt.figure(figsize=(12,5))
 
@@ -21,14 +23,9 @@ def plot_history(history):
 
 plot_history(history_baseline)
 
-
-
 # Generate predictions and probabilities for the test set using the deep learning model
 y_pred_proba_dl = dl_model_baseline.predict(X_test_scaled)
 y_pred_dl = (y_pred_proba_dl > 0.5).astype(int)
-
-
-
 
 
 acc_dl = accuracy_score(y_test, y_pred_dl)
@@ -37,13 +34,12 @@ rec_dl = recall_score(y_test, y_pred_dl)
 f1_dl = f1_score(y_test, y_pred_dl)
 roc_auc_dl = roc_auc_score(y_test, y_pred_proba_dl)
 
-print("Deep Learning Model Metrics (Test Set) ")
+print("--- Deep Learning Model Metrics (Test Set) ---")
 print(f"Accuracy : {acc_dl:.4f}")
 print(f"Precision: {prec_dl:.4f}")
 print(f"Recall   : {rec_dl:.4f}")
 print(f"F1-Score : {f1_dl:.4f}")
 print(f"ROC AUC  : {roc_auc_dl:.4f}")
-
 
 # Confusion matrix
 cm = confusion_matrix(y_test, y_pred_dl)
@@ -66,7 +62,3 @@ plt.ylabel("True Positive Rate")
 plt.title("ROC Curve – Neural Network")
 plt.legend()
 plt.show()
-
-
-
-

@@ -1,3 +1,5 @@
+# Step from notebook/deep_learning_higgs_project(portfolio).ipynb. It runs inside the notebook, after the earlier steps, not on its own.
+
 from tensorflow.keras.layers import GaussianNoise # Import GaussianNoise
 
 def build_baseline_model(input_shape, learning_rate):
@@ -29,14 +31,14 @@ def build_baseline_model(input_shape, learning_rate):
         optimizer=optimizer,
         loss='binary_crossentropy',
         metrics=['accuracy']
-
+    )
+    return model
 
 # Model Parameters
 INPUT_SHAPE = X_train_scaled.shape[1]
 BASE_LEARNING_RATE = 1e-4
 EPOCHS = 150
 BATCH_SIZE = 512
-
 
 # Callbacks
 early_stopping = callbacks.EarlyStopping(
@@ -51,10 +53,8 @@ reduce_lr = callbacks.ReduceLROnPlateau(
     min_lr=1e-7
 )
 
-
 model = build_baseline_model(X_train_scaled.shape[1], BASE_LEARNING_RATE)
 model.summary()
-
 
 # Build and Train Model 1
 dl_model_baseline = build_baseline_model(INPUT_SHAPE, BASE_LEARNING_RATE)
@@ -67,10 +67,3 @@ history_baseline = dl_model_baseline.fit(
     callbacks=[early_stopping, reduce_lr],
     verbose=1
 )
-
-
-
-
-
-    )
-    return model

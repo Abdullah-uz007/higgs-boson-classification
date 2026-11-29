@@ -1,7 +1,9 @@
+# Step from notebook/deep_learning_higgs_project(portfolio).ipynb. It runs inside the notebook, after the earlier steps, not on its own.
+
 def build_deeper_model(input_shape, optimizer_name, learning_rate):
   ##  Defines a deeper model with a different optimizer (AdamW)
     model = models.Sequential([
-        layers.Input(shape=(input_shape,)), 
+        layers.Input(shape=(input_shape,)),
 
         layers.Dense(256, kernel_regularizer=l2(0.001)),
         layers.BatchNormalization(),
@@ -47,8 +49,7 @@ history_deeper = dl_model_deeper.fit(
 
 # Select the better-performing model for final evaluation
 best_dl_model = dl_model_baseline
-
-
+history_final = history_baseline
 
 # Predict probabilities on the test set
 y_pred_proba_dl = best_dl_model.predict(X_test_scaled).flatten()
@@ -113,8 +114,3 @@ plt.title('ROC-AUC Curve - Deep Learning')
 plt.legend(loc='lower right')
 plt.grid(True)
 plt.show()
-
-
-
-
-history_final = history_baseline

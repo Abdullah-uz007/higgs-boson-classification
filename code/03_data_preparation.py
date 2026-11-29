@@ -1,18 +1,16 @@
+# Step from notebook/deep_learning_higgs_project(portfolio).ipynb. It runs inside the notebook, after the earlier steps, not on its own.
+
 # 1. Separate features (X), target (y), and weights
 X = df.drop(['Label', 'Weight'], axis=1)
 y = (df['Label'] == 's').astype(int)
 
-
-  missing=df.isna().sum()
+missing=df.isna().sum()
 ##checks for missing values
 
-
-  if missing.sum() > 0:
+if missing.sum() > 0:
     df = df.fillna(df.median())
 
-
-
-  ## Handle missing or zero-filled values (-999.0)
+## Handle missing or zero-filled values (-999.0)
 # Imputation: Replace -999.0 with the column mean.
 for col in X.columns:
     if (X[col] == -999.0).any():
@@ -21,4 +19,4 @@ for col in X.columns:
 
 print("Missing values (-999.0) imputed with column mean.")
 
-  df = df.drop_duplicates()
+df = df.drop_duplicates()

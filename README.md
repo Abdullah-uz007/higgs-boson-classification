@@ -72,11 +72,13 @@ This project taught the realities of deep learning: handling NaNs, tuning hyperp
 
 ## 🗂️ Project Structure
 
-
-## 🗂️ Project Structure
-Higgs-Boson-Classification/
-│
-├── data/ # Dataset or download link
-├── notebooks/ # Jupyter Notebooks
-├── requirements.txt # Python dependencies
+```
+higgs-boson-classification/
+├── notebook/                 # the full Colab notebook
+├── code/                     # the notebook's main steps as .py files, in order
+├── visuals/                  # loss curves, ROC curves, confusion matrices
+├── data/README.md            # where to download the Kaggle dataset
+├── docs/assignment-brief.md  # the cohort brief this project answers
+├── requirements.txt          # Python dependencies
 └── README.md
+```

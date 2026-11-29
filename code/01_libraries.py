@@ -1,5 +1,7 @@
+# Step from notebook/deep_learning_higgs_project(portfolio).ipynb. It runs inside the notebook, after the earlier steps, not on its own.
+
 # Install necessary libraries
-!pip install -q tensorflow scikit-learn xgboost matplotlib seaborn
+# !pip install -q tensorflow scikit-learn xgboost matplotlib seaborn
 
 # Imports
 import os
